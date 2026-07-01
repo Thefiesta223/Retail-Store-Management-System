@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Update Customer</title>
+  <link rel="stylesheet" href="add_customer.css" />
+</head>
+<body>
+
+  <div class="button-container">
+    <a href="javascript:history.back()" class="back-button">← Back</a>
+  </div>
+
+<div class="container">
+  <h2 class="form-title">Update Customer</h2>
+
+  <form action="Update_Customer.php" method="post">
+
+  <label for="Customer_Name">Customer Name :</label>
+  <input id="Customer_Name" type="text" name="Customer_Name" placeholder="Enter Customer Name" required />
+
+  <label for="Customer_ID">Customer ID :</label>
+  <input id="Customer_ID" type="text" name="Customer_ID" placeholder="Enter Customer ID" required />
+
+  <label for="Email">Email</label>
+  <input id="Email" type="email" name="Email" placeholder="Enter Email" required />
+
+  <label for="Mobile_Number">Phone Number :</label>
+  <input id="Mobile_Number" type="tel" name="Mobile_Number" placeholder="Enter Phone Number (10 digits)" pattern="[0-9]{10}" required />
+  <small>(10-digit number)</small>
+
+  <label for="Join_Date">Join Date</label>
+  <input id="Join_Date" type="datetime-local" name="Join_Date" required />
+
+  <input type="submit" name="submit" value="UPDATE">
+</form>
+
+</div>
+
+</body>
+</html>

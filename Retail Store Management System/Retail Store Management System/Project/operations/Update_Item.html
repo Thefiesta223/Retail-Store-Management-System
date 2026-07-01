@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+    <link rel="stylesheet" href="Add_Item.css" />
+</head>
+<body>
+<div class="button-container">
+  <a href="javascript:history.back()" class="back-button">← Back</a>
+</div>
+<div class="container">
+  <h2 class="form-title">Update Item</h2>
+
+  <form action="update.php" method="post">
+    <label for="Inventory_ID">Item ID:</label>
+    <input id="Inventory_ID" type="text" name="Inventory_ID" required>
+
+    <label for="Names">Item Name:</label>
+    <input id="Names" type="text" name="Names" required>
+
+    <label for="Price">Price:</label>
+    <input id="Price" type="text" name="Price" required>
+
+    <label for="Expiry_Dates">Expiry Date:</label>
+    <input id="Expiry_Dates" type="date" name="Expiry_Dates" required>
+
+    <label for="Item_Quantity">Quantity:</label>
+    <input id="Item_Quantity" type="number" name="Item_Quantity" required>
+
+    <label for="Supplier_Name">Supplier Name:</label>
+    <input id="Supplier_Name" type="text" name="Supplier_Name" required>
+
+    <input type="submit" name="submit" value="UPDATE">
+  </form>
+</div>
+</body>
+</html>

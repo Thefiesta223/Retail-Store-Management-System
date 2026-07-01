@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Item</title>
+  <link rel="stylesheet" href="Add_Item.css" />
+</head>
+<body>
+
+  <div class="button-container">
+       <a href="javascript:history.back()" class="back-button">← Back</a>
+  </div>
+
+  <div class="container">
+    <h2 class="form-title">Add Item</h2>
+
+    <form action="Add_item.php" method="post">
+
+      <label for="Names">Item Name :</label>
+      <input id="Names" type="text" name="Names" placeholder="Enter Item Name" required />
+
+      <label for="Price">Price :</label>
+      <input id="Price" type="text" name="Price" placeholder="Enter price" required />
+
+      <label for="Inventory_ID">Item ID :(Start 00)</label>
+      <input id="Inventory_ID" type="text" name="Inventory_ID" placeholder="Enter Item ID" required />
+      
+      <label for="Expiry_Dates">Expiry Date</label>
+      <input id="Expiry_Dates" type="date" name="Expiry_Dates" placeholder="Select Expiry Date" required />
+      
+      <label for="Item_Quantity">Quantity</label>
+      <input id="Item_Quantity" type="number" name="Item_Quantity" min="0" max="1000" placeholder="Select Quantity" required />
+
+      <label for="Supplier_Name">Supplier Name :</label>
+      <input id="Supplier_Name" type="text" name="Supplier_Name" placeholder="Enter Supplier Name" required />
+      
+      <input type="submit" name="submit" value="ADD">
+    </form>
+  </div>
+
+</body>
+</html>

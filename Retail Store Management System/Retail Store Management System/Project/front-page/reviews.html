@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Customer Reviews - Wickramasinghe Enterprises</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <style>
+    body {
+      background: #f3f6fa;
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    header {
+    background-color: #2C3E50;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+    .logo img {
+      height: 48px;
+      margin-left: 32px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      margin: 0 32px;
+      padding: 0;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    nav ul li {
+      display: inline-block;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #f6f7f8;
+      font-weight: 500;
+      font-size: 1.05em;
+    }
+    .reviews-main-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 0;
+      max-width: 1200px;
+      margin: 64px auto 40px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(15,15,15,0.10);
+      overflow: hidden;
+    }
+    .reviews-container {
+      max-width: 700px;
+      flex: 1 1 480px;
+      min-width: 340px;
+      padding: 44px 30px 44px 44px;
+      background: #fff;
+      border-right: 1.5px solid #ecf0f3;
+    }
+    .review-list {
+      max-height: 470px;
+      overflow-y: auto;
+      padding-right: 10px;
+      margin-bottom: 0;
+    }
+    .review {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 18px 22px 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+      border: 1px solid #e3e9f0;
+      word-break: break-word;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .review .author {
+      font-weight: bold;
+      color: rgb(10, 34, 140);
+    }
+    .review .date {
+      align-self: flex-end;
+      font-size: 13px;
+      color: #999;
+      margin-top: -18px;
+      margin-bottom: 8px;
+    }
+    .review img {
+      display: block;
+      max-width: 95%;
+      margin: 10px auto 0 auto;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+    }
+    .add-review-container {
+      max-width: 410px;
+      flex: 0 1 380px;
+      min-width: 290px;
+      background: #fafdff;
+      padding: 0 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      box-shadow: -1px 0 12px rgba(0,0,0,0.04);
+      /* Slight elevation */
+    }
+    .add-review-card {
+      margin-top: 64px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(30,64,175,0.06);
+      padding: 36px 26px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid #e3e9f0;
+    }
+    .add-review-title {
+      text-align: center;
+      font-size: 1.3em;
+      margin-bottom: 8px;
+      margin-top: 0;
+      color: #0056b3;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .add-review-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #222;
+    }
+    .add-review-form input,
+    .add-review-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid #ced4da;
+      margin-bottom: 18px;
+      font-size: 16px;
+      background: #f8fafc;
+    }
+    .add-review-form textarea {
+      resize: vertical;
+      min-height: 60px;
+      max-height: 180px;
+    }
+    .add-review-form input[type="submit"] {
+      background: linear-gradient(90deg,#1877f2,#0056b3);
+      color: white;
+      border: none;
+      padding: 12px 0;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 12px rgba(24,119,242,0.12);
+    }
+    .add-review-form input[type="submit"]:hover {
+      background: linear-gradient(90deg,#ff4d4d,#ff3333);
+      box-shadow: 0 8px 25px rgba(255, 77, 77, 0.18);
+    }
+    @media (max-width: 1000px) {
+      .reviews-main-flex {
+        flex-direction: column;
+        gap: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .add-review-container, .reviews-container {
+        max-width: 100%;
+        min-width: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .add-review-card {
+        margin-top: 32px;
+        box-shadow: 0 2px 8px rgba(24,119,242,0.08);
+      }
+      .reviews-container {
+        border-right: none;
+        padding: 34px 10vw 0 10vw;
+      }
+      .add-review-container {
+        padding: 0 10vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="image.png" alt="Wickramasinghe Enterprises Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="Homepage.html">Home</a></li>
+        <li><a href="Contactus.html">Contact Us</a></li>
+        <li><a href="Location.html">Location</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="reviews-main-flex">
+    <div class="reviews-container">
+      <h2 style="text-align:center;color:#0056b3;letter-spacing:0.5px;font-size:1.7em;margin-bottom:30px;">Customer Reviews</h2>
+      <div class="review-list">
+        <div class="review">
+          <span class="author">Pierre Samarasinghe</span>
+          <span class="date">2025-07-01</span>
+          <div>Super friendly people in this shop. They have just about anything you would be looking for in a stationery shop. Parking is a bit limited as only 2-3 vehicles can park in front of their shop but there is ample space on the main road on which you can park and walk over to the shop.</div>
+        </div>
+        <div class="review">
+          <span class="author">Varun Rajendran</span>
+          <span class="date">2025-07-12</span>
+          <div>Nice stationary shop with great number of office and school stationary items. They are open daily from morning 6.30am till 8.00pm on weekdays. They are even open on Sundays and poyadays (they close for lunch though). The owner is a very friendly person. The prices are nominal. They even accept debit and credit cards.</div>
+        </div>
+        <div class="review">
+          <span class="author">Suramya Hettiarachchi Perera</span>
+          <span class="date">2025-05-02</span>
+          <div>This ia by far the best place ever... all stationery items under one roof. Very helpful owner and a pleasant shopping experience even if it is a tiny shop and is always busy.</div>
+        </div>
+        <div class="review">
+          <span class="author">Photo Review</span>
+          <span class="date">2025-07-15</span>
+          <img src="Screenshot 2025-07-15 112104.png" alt="Customer review image">
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</body>
+</html>
